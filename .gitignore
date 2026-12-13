@@ -1,0 +1,48 @@
+# Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Java / Maven
+**/target/
+
+# Node
+**/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local API test outputs
+/backend_result.json
+/direct_result.json
+/gradio_info.json
+/hf_api.json
+/pothole_event.json
+/pothole_result.txt
+/traffic_backend_result.json
+/traffic_result.json
+/traffic_sse.txt
+/upload_result.json
+/backend/backend_result.json

@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAVEN-AI | Road Safety Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>RAVEN-AI</h2>
+            <p>Road Safety Intelligence</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboardSection" class="nav-link active">Dashboard</a>
+            <a href="#uploadSection" class="nav-link">Detect</a>
+            <a href="#mapSection" class="nav-link">Road Map</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>AI-Powered Road Safety System</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="section">
+
+            <div class="section-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Monitor road hazards and traffic violations.</p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <h3>Road Hazards</h3>
+                        <span class="stat-icon hazard-icon" aria-hidden="true">🕳️</span>
+                    </div>
+                    <h2 id="hazardsCount">0</h2>
+                    <p>Detected potholes</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <h3>Total Reports</h3>
+                        <span class="stat-icon reports-icon" aria-hidden="true">📋</span>
+                    </div>
+                    <h2 id="reportsCount">0</h2>
+                    <p>Saved reports</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <h3>Traffic Violations</h3>
+                        <span class="stat-icon traffic-icon" aria-hidden="true">🚦</span>
+                    </div>
+                    <h2 id="trafficViolationsCount">0</h2>
+                    <p>Potential violations detected</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <h3>Mapped Reports</h3>
+                        <span class="stat-icon mapped-icon" aria-hidden="true">📍</span>
+                    </div>
+                    <h2 id="mappedCount">0</h2>
+                    <p>Reports with GPS location</p>
+                </div>
+
+            </div>
+
+            <!-- SAVED REPORTS -->
+            <div class="reports-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Saved Reports</h2>
+                        <p>Previously detected potholes and traffic violations.</p>
+                    </div>
+
+                    <button id="refreshReportsBtn" class="btn">
+                        Refresh Reports
+                    </button>
+                </div>
+
+                <p id="savedReportsStatus"></p>
+
+                <div id="savedReportsList" class="reports-list">
+                    <p>No reports loaded yet.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DETECTION SECTION -->
+        <section id="uploadSection" class="section">
+
+            <div class="section-header">
+                <div>
+                    <h1>AI Detection</h1>
+                    <p>Upload an image or capture one using your camera.</p>
+                </div>
+            </div>
+
+            <!-- DETECTION MODE -->
+            <div class="detection-mode-section">
+
+                <label for="detectionMode">
+                    <strong>Select Detection Mode</strong>
+                </label>
+
+                <select id="detectionMode" class="detection-mode">
+                    <option value="pothole">Pothole Detection</option>
+                    <option value="traffic">Traffic Violation Detection</option>
+                </select>
+
+            </div>
+
+            <!-- IMAGE UPLOAD -->
+            <div class="upload-section">
+
+                <div class="upload-controls">
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <button id="chooseImageBtn" class="btn">
+                        Choose Image
+                    </button>
+
+                    <button id="startCameraBtn" class="btn">
+                        Open Camera
+                    </button>
+
+                </div>
+
+                <p id="fileName">No image selected</p>
+
+                <!-- CAMERA -->
+                <div id="cameraPanel" class="camera-panel" hidden>
+
+                    <video
+                        id="cameraPreview"
+                        autoplay
+                        playsinline
+                    ></video>
+
+                    <div class="camera-controls">
+
+                        <button id="capturePhotoBtn" class="btn">
+                            Capture Photo
+                        </button>
+
+                        <button id="closeCameraBtn" class="btn">
+                            Close Camera
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <canvas id="captureCanvas" hidden></canvas>
+
+                <!-- IMAGE PREVIEW -->
+                <div id="imageContainer" class="image-container" hidden>
+
+                    <h3>Selected Image</h3>
+
+                    <div class="image-preview-wrapper">
+                        <img id="imagePreview" alt="Selected image preview">
+                        <canvas id="detectionCanvas"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="detect-controls">
+                    <button id="detectBtn" class="btn" hidden>
+                        Detect Potholes
+                    </button>
+                </div>
+
+                <p id="detectionStatus"></p>
+
+            </div>
+
+            <!-- DETECTION RESULTS -->
+            <div id="detectionResults" class="detection-results" hidden>
+
+                <h2>Detection Results</h2>
+
+                <div id="resultSummary"></div>
+                <div id="resultDetails"></div>
+
+            </div>
+
+            <!-- PLACEHOLDER -->
+            <div id="detectionPlaceholder" class="detection-placeholder">
+                <p>
+                    Select a detection mode and upload an image to begin.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- MAP SECTION -->
+        <section id="mapSection" class="section">
+
+            <div class="section-header">
+                <div>
+                    <h1>Road Map</h1>
+                    <p>
+                        View previously reported road hazards and traffic
+                        violations with their geographical locations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LOCATION CONTROLS -->
+            <div class="location-controls">
+
+                <button id="getLocationBtn" class="btn">
+                    Get Current Location
+                </button>
+
+                <p id="locationStatus"></p>
+                <div id="locationDetails"></div>
+
+            </div>
+
+            <!-- MAP FILTERS -->
+            <div class="map-filters">
+
+                <button class="map-filter active" data-filter="all">
+                    All Reports
+                </button>
+
+                <button class="map-filter" data-filter="POTHOLE">
+                    Road Hazards
+                </button>
+
+                <button class="map-filter" data-filter="TRAFFIC">
+                    Traffic Violations
+                </button>
+
+            </div>
+
+            <!-- MAP -->
+            <div
+                id="roadMap"
+                style="
+                    height: 330px;
+                    width: 100%;
+                    border-radius: 13px;
+                    overflow: hidden;
+                "
+            ></div>
+
+            <!-- MAP LEGEND -->
+            <div class="map-legend">
+
+                <span>
+                    <i class="legend-dot pothole-dot"></i>
+                    Road Hazards
+                </span>
+
+                <span>
+                    <i class="legend-dot traffic-dot"></i>
+                    Traffic Violations
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>RAVEN-AI · AI-Powered Road Safety Intelligence</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- IMAGE PREVIEW MODAL -->
+<div id="imagePreviewModal" class="image-preview-modal" hidden>
+
+    <button
+        id="closeImagePreview"
+        class="image-preview-close"
+        aria-label="Close image preview"
+        type="button"
+    >
+        &times;
+    </button>
+
+    <img
+        id="fullPreviewImage"
+        src=""
+        alt="Full report image"
+    >
+
+</div>
+
+<!-- LEAFLET JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- APPLICATION CONFIG + JS -->
+<script src="config.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
