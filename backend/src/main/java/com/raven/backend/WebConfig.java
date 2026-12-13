@@ -25,7 +25,7 @@ public class WebConfig {
                     "http://192.168.1.38:5500",
                     "http://10.21.129.15:5500",
                     "http://10.21.133.158:5500",
-                    "${FRONTEND_URL:http://localhost:5500}"
+                    "https://raven-ai-frontend-j14z.onrender.com"
                     )
                     .allowedMethods(
                         "GET", "POST", "PUT", "DELETE", "OPTIONS"
